@@ -67,7 +67,7 @@ resource "aws_instance" "my_instance" {
   ami             = var.ami #ubuntu
 
   root_block_device {
-    volume_size = var.volume
+    volume_size = var.env == "prd" ? 20: var.volume
     volume_type = "gp3"
   }
   tags = {

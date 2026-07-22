@@ -41,3 +41,8 @@ variable "sg_name" {
   type        = string
   default     = "automate-sg"
 }
+variable "env" {
+  default = "prd"
+  type = string
+
+}
