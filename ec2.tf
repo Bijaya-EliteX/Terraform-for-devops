@@ -54,9 +54,16 @@ resource "aws_security_group" "my_security_group" {
 #ec2 instance
 
 resource "aws_instance" "my_instance" {
-  key_name        = aws_key_pair.my_key.key_name
-  security_groups = [aws_security_group.my_security_group.name]
-  instance_type   = var.instance_type
+  for_each = tomap({
+    bijaya-automates-micro  = "t2.micro",
+    bijaya-automates-medium = "t2.medium"
+  })
+
+  depends_on = [aws_security_group.my_security_group, aws_key_pair.my_key]
+
+  key_name        = aws_key_pair.my_key.key_name                #explicit reference, it works without using depends_on
+  security_groups = [aws_security_group.my_security_group.name] #explicit reference, it works without using depends_on
+  instance_type   = each.value
   ami             = var.ami #ubuntu
 
   root_block_device {
@@ -64,6 +71,6 @@ resource "aws_instance" "my_instance" {
     volume_type = "gp3"
   }
   tags = {
-    Name = var.instance_name
+    Name = each.key
   }
 }
