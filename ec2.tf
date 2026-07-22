@@ -74,3 +74,8 @@ resource "aws_instance" "my_instance" {
     Name = each.key
   }
 }
+
+resource aws_instance my_imported_instance{
+  ami = "unknown"
+  instance_type = "unknown"
+}

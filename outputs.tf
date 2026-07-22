@@ -1,14 +1,14 @@
 output "public_ip" {
-  value =[
+  value = [
     for instance in aws_instance.my_instance : instance.public_ip
   ]
 }
 
 output "public_dns" {
   value = [
-    for instance in aws_instance.my_instance : instance.public_dns 
+    for instance in aws_instance.my_instance : instance.public_dns
   ]
-  
+
 }
 
 output "private_ip" {

@@ -43,6 +43,6 @@ variable "sg_name" {
 }
 variable "env" {
   default = "prd"
-  type = string
+  type    = string
 
 }
